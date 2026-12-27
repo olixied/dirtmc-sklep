@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#10110F" />
+<title>Sklep — DIRTMC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23191A17'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%234a7c3f'/%3E%3Crect x='6' y='14' width='20' height='12' fill='%238b5a2b'/%3E%3Crect x='6' y='14' width='20' height='3' fill='%23D97732' opacity='.75'/%3E%3C/svg%3E" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#10110F;--bg-2:#191A17;--bg-3:#1F211D;
+  --accent:#D97732;--accent-2:#C49A6C;
+  --text:#FFFFFF;--text-muted:#A0A0A0;--text-dim:#6E6E6E;
+  --border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.16);
+  --radius:16px;--radius-sm:12px;--maxw:1200px;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img,svg{display:block;max-width:100%}
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,box-shadow .25s ease,background .25s ease,color .25s ease,border-color .25s ease;white-space:nowrap;font-family:var(--font-display)}
+.btn--primary{background:var(--accent);color:#10110F;box-shadow:0 4px 20px rgba(217,119,50,.28)}
+.btn--primary:hover{background:#e88a44;box-shadow:0 6px 32px rgba(217,119,50,.5);transform:translateY(-2px)}
+.btn--ghost{background:transparent;color:var(--text);border-color:var(--border-strong)}
+.btn--ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.32);transform:translateY(-2px)}
+.btn--soft{background:var(--bg-3);color:var(--text);border-color:var(--border)}
+.btn--soft:hover{border-color:var(--accent);color:var(--accent)}
+.btn--sm{padding:8px 14px;font-size:11px;letter-spacing:.4px}
+
+/* Navbar */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(16,17,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.navbar__inner{max-width:var(--maxw);margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:24px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:18px;letter-spacing:1px;flex-shrink:0}
+.logo__mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(180deg,#4a7c3f 0%,#4a7c3f 45%,#8b5a2b 45%,#8b5a2b 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 0 20px rgba(217,119,50,.2);position:relative}
+.logo__mark::after{content:'';position:absolute;left:0;right:0;top:45%;height:3px;background:var(--accent);opacity:.7}
+.nav__right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav__link{padding:10px 14px;font-size:14px;font-weight:500;color:var(--text-muted);border-radius:10px;transition:color .2s ease,background .2s ease}
+.nav__link:hover{color:var(--text);background:rgba(255,255,255,.05)}
+
+/* Header sekcji */
+.shop-header{padding:140px 24px 60px;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.shop-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center 30%,rgba(217,119,50,.15),transparent 60%);pointer-events:none}
+.shop-header__inner{position:relative;max-width:700px;margin:0 auto}
+.eyebrow{display:inline-block;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.shop-title{font-family:var(--font-display);font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1;letter-spacing:-1.5px;margin-bottom:16px;background:linear-gradient(180deg,#FFFFFF 0%,#C49A6C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shop-lead{font-size:16px;color:var(--text-muted);line-height:1.7;max-width:560px;margin:0 auto}
+
+/* Filtry */
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:36px 24px 0}
+.filter-btn{padding:10px 18px;background:var(--bg-2);border:1px solid var(--border);color:var(--text-muted);font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:.5px;text-transform:uppercase;border-radius:10px;cursor:pointer;transition:all .2s ease}
+.filter-btn:hover{color:var(--text);border-color:var(--border-strong)}
+.filter-btn.is-active{background:var(--accent);color:#10110F;border-color:var(--accent);box-shadow:0 4px 20px rgba(217,119,50,.3)}
+
+/* Siatka produktów */
+.shop-section{padding:56px 0 100px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.product{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;position:relative}
+.product:hover{transform:translateY(-6px);border-color:rgba(217,119,50,.4);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 40px rgba(217,119,50,.1)}
+.product__badge{position:absolute;top:14px;right:14px;z-index:2;padding:5px 10px;background:var(--accent);color:#10110F;font-family:var(--font-display);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:6px;box-shadow:0 4px 12px rgba(217,119,50,.4)}
+.product__badge--new{background:var(--accent-2);box-shadow:0 4px 12px rgba(196,154,108,.4)}
+.product__visual{height:150px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product__visual--rank{background:linear-gradient(135deg,#4a2b0e 0%,#2a1608 100%)}
+.product__visual--kit{background:linear-gradient(135deg,#2d4a1e 0%,#16260c 100%)}
+.product__visual--cosmetic{background:linear-gradient(135deg,#1e3a4a 0%,#10222b 100%)}
+.product__visual--perk{background:linear-gradient(135deg,#3a1e4a 0%,#201028 100%)}
+.product__pattern{position:absolute;inset:0;background-image:linear-gradient(0deg,transparent 24%,rgba(0,0,0,.18) 25%,rgba(0,0,0,.18) 26%,transparent 27%,transparent 74%,rgba(0,0,0,.18) 75%,rgba(0,0,0,.18) 76%,transparent 77%),linear-gradient(90deg,transparent 24%,rgba(0,0,0,.18) 25%,rgba(0,0,0,.18) 26%,transparent 27%,transparent 74%,rgba(0,0,0,.18) 75%,rgba(0,0,0,.18) 76%,transparent 77%);background-size:24px 24px;opacity:.5}
+.product__icon{position:relative;z-index:1;transition:transform .4s ease;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+.product:hover .product__icon{transform:scale(1.12) rotate(-4deg)}
+.product__body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.product__cat{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);font-family:var(--font-display);font-weight:700}
+.product__title{font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:.5px}
+.product__desc{font-size:14px;color:var(--text-muted);line-height:1.6;flex:1}
+.product__footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:14px;border-top:1px solid var(--border)}
+.product__price{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-.3px}
+.product__price small{font-size:14px;font-weight:600;color:var(--text-muted);margin-left:2px}
+
+/* Info bar */
+.info-bar{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;background:var(--bg-2);border:1px solid var(--border);border-radius:12px;margin-top:44px;color:var(--text-muted);font-size:14px;line-height:1.6}
+.info-bar svg{color:var(--accent);flex-shrink:0;margin-top:2px}
+
+/* Footer */
+.footer{border-top:1px solid var(--border);background:var(--bg-2);padding:40px 0;margin-top:20px}
+.footer__inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--text-dim);align-items:center}
+.footer__inner a{color:var(--text-muted);transition:color .2s ease}
+.footer__inner a:hover{color:var(--accent)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;padding:14px 20px;background:var(--bg-3);color:var(--text);border:1px solid rgba(217,119,50,.4);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 30px rgba(217,119,50,.15);font-size:14px;font-weight:500;z-index:9998;animation:toastIn .3s ease both}
+.toast svg{color:var(--accent);flex-shrink:0}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+
+@media(max-width:640px){
+  .container{padding:0 18px}
+  .navbar__inner{padding:14px 18px;gap:12px}
+  .nav__link{padding:8px 10px;font-size:13px}
+  .nav__link--hide-mobile{display:none}
+  .shop-header{padding:120px 18px 40px}
+  .shop-section{padding:36px 0 70px}
+  .filters{padding:24px 18px 0}
+  .filter-btn{padding:8px 14px;font-size:12px}
+  .products{grid-template-columns:1fr;gap:16px}
+  .product__body{padding:18px}
+  .product__footer{flex-direction:column;align-items:stretch;gap:10px}
+  .product__footer .btn{width:100%}
+  .toast{left:16px;right:16px;transform:none;bottom:16px;animation:toastInMobile .3s ease both}
+  @keyframes toastInMobile{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="logo" aria-label="DIRTMC — Start">
+      <span class="logo__mark" aria-hidden="true"></span>
+      <span class="logo__text">DIRTMC</span>
+    </a>
+    <div class="nav__right">
+      <a href="index.html" class="nav__link nav__link--hide-mobile">Strona główna</a>
+      <a href="https://discord.gg/Bggt8DJV8" class="nav__link nav__link--hide-mobile" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="index.html#home" class="btn btn--primary btn--sm" data-action="play-now">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        Zagraj teraz
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="shop-header">
+  <div class="shop-header__inner">
+    <span class="eyebrow">Oficjalny sklep</span>
+    <h1 class="shop-title">SKLEP</h1>
+    <p class="shop-lead">Kosmetyczne dodatki, rangi i przywileje, które pomagają nam rozwijać DIRTMC. Wszystkie zakupy wspierają utrzymanie serwera.</p>
+  </div>
+</section>
+
+<div class="filters" id="filters">
+  <button class="filter-btn is-active" data-filter="all" type="button">Wszystko</button>
+  <button class="filter-btn" data-filter="rank" type="button">Rangi</button>
+  <button class="filter-btn" data-filter="kit" type="button">Kity</button>
+  <button class="filter-btn" data-filter="cosmetic" type="button">Kosmetyki</button>
+  <button class="filter-btn" data-filter="perk" type="button">Przywileje</button>
+</div>
+
+<section class="shop-section">
+  <div class="container">
+    <div class="products" id="products"></div>
+
+    <div class="info-bar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>Płatności są obsługiwane przez zewnętrzny system sklepu. Po zakupie przedmiot pojawi się na Twoim koncie w ciągu kilku minut.</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© <span id="year"></span> DIRTMC. Wszelkie prawa zastrzeżone.</span>
+    <span><a href="index.html">Strona główna</a> · <a href="https://discord.gg/Bggt8DJV8" target="_blank" rel="noopener noreferrer">Discord</a></span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   KONFIGURACJA
+   ============================================================ */
+const CONFIG = {
+  serverIp: 'PLAY.DIRTMC.PL',
+  storeLink: '#',   // ← podmień na link do zewnętrznego sklepu (np. Tebex)
+};
+
+/* ============================================================
+   PRODUKTY — edytuj / dodawaj według potrzeb
+   ============================================================ */
+const PRODUCTS = [
+  // RANGI
+  { id:'vip',   cat:'rank',     title:'Ranga VIP',          price:19.99, badge:'Popularne',        desc:'Prefix [VIP], 2 domy, kolorowy czat, priorytet wejścia.' },
+  { id:'svip',  cat:'rank',     title:'Ranga SVIP',         price:39.99, desc:'Wszystko z VIP + 4 domy, komenda /fly w lobby, dostęp do /kit svip.' },
+  { id:'mvip',  cat:'rank',     title:'Ranga MVIP',         price:69.99, badge:'Najlepsza wartość', desc:'Wszystko z SVIP + 8 domów, /heal, /feed, prywatne party.' },
+
+  // KITY
+  { id:'kit-start', cat:'kit',  title:'Kita Start',         price:9.99,  desc:'Żelazny ekwipunek, jedzenie i podstawowe narzędzia na start.' },
+  { id:'kit-war',   cat:'kit',  title:'Kita Wojownik',      price:14.99, desc:'Diamentowy miecz, pełna zbroja i mikstury bojowe.' },
+  { id:'kit-mag',   cat:'kit',  title:'Kita Mag',           price:19.99, badge:'Nowość', desc:'Zestaw mikstur, enchanting i magiczny ekwipunek.', badgeClass:'new' },
+
+  // KOSMETYKI
+  { id:'cos-prefix',   cat:'cosmetic', title:'Kolorowy prefix',   price:9.99,  desc:'Własny kolorowy prefix widoczny na czacie.' },
+  { id:'cos-particles',cat:'cosmetic', title:'Cząsteczki',         price:14.99, desc:'Wybór jednego zestawu cząsteczek otaczających postać.' },
+  { id:'cos-wings',    cat:'cosmetic', title:'Skrzydła',           price:19.99, desc:'Efektowna animacja skrzydeł widoczna dla innych graczy.' },
+
+  // PRZYWILEJE
+  { id:'perk-home',   cat:'perk', title:'Dodatkowy dom',      price:9.99,  desc:'+1 slot na prywatny dom (/sethome).' },
+  { id:'perk-key',    cat:'perk', title:'Klucz do skrzynki',  price:14.99, desc:'Klucz do skrzynki z kosmetycznymi nagrodami.' },
+  { id:'perk-xp',     cat:'perk', title:'Boost XP (7 dni)',   price:24.99, desc:'+50% doświadczenia dla Twojej postaci przez tydzień.' }
+];
+
+/* ============================================================
+   IKONY (inline SVG) — dobierane wg kategorii
+   ============================================================ */
+const ICONS = {
+  rank: '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>',
+  kit:  '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>',
+  cosmetic: '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+  perk: '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+};
+
+const ICON_COLORS = {
+  rank: '#D97732',
+  kit: '#6fbf4a',
+  cosmetic: '#4a9dd9',
+  perk: '#b07cd9'
+};
+
+const CAT_LABEL = {
+  rank: 'Rangi', kit: 'Kity', cosmetic: 'Kosmetyki', perk: 'Przywileje'
+};
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.setAttribute('role', 'status');
+  t.setAttribute('aria-live', 'polite');
+  t.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span></span>';
+  t.querySelector('span').textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+/* ============================================================
+   RENDER PRODUKTÓW
+   ============================================================ */
+const productsEl = document.getElementById('products');
+
+function renderProducts(filter) {
+  const list = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+
+  productsEl.innerHTML = list.map(p => {
+    const price = p.price.toFixed(2).replace('.', ',');
+    const badgeHtml = p.badge ? '<span class="product__badge' + (p.badgeClass === 'new' ? ' product__badge--new' : '') + '">' + p.badge + '</span>' : '';
+    const visualClass = 'product__visual product__visual--' + p.cat;
+    const iconStyle = 'color:' + ICON_COLORS[p.cat];
+    return (
+      '<article class="product" data-cat="' + p.cat + '">' +
+        badgeHtml +
+        '<div class="' + visualClass + '">' +
+          '<div class="product__pattern"></div>' +
+          '<div class="product__icon" style="' + iconStyle + '">' + ICONS[p.cat] + '</div>' +
+        '</div>' +
+        '<div class="product__body">' +
+          '<span class="product__cat">' + CAT_LABEL[p.cat] + '</span>' +
+          '<h3 class="product__title">' + p.title + '</h3>' +
+          '<p class="product__desc">' + p.desc + '</p>' +
+          '<div class="product__footer">' +
+            '<span class="product__price">' + price + '<small>zł</small></span>' +
+            '<button class="btn btn--primary btn--sm" data-action="buy" data-id="' + p.id + '" data-title="' + p.title + '" type="button">Kup</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }).join('');
+
+  productsEl.querySelectorAll('[data-action="buy"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (CONFIG.storeLink && CONFIG.storeLink !== '#') {
+        window.open(CONFIG.storeLink, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast('Sklep zostanie otwarty wkrótce — ' + btn.dataset.title);
+      }
+    });
+  });
+}
+
+/* ============================================================
+   FILTRY KATEGORII
+   ============================================================ */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    renderProducts(btn.dataset.filter);
+  });
+});
+
+/* ============================================================
+   PRZYCISK "ZAGRAJ TERAZ" — kopiuje IP (modal awaryjny)
+   ============================================================ */
+document.querySelectorAll('[data-action="play-now"]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    if (el.tagName === 'A') {
+      // jeśli to link do index.html, pozwól mu zadziałać; ale też spróbujmy skopiować IP
+      return;
+    }
+    e.preventDefault();
+    alert('IP serwera: ' + CONFIG.serverIp);
+  });
+});
+
+/* ============================================================
+   START
+   ============================================================ */
+renderProducts('all');
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
