@@ -33,7 +33,6 @@ img,svg{display:block;max-width:100%}
 .btn--soft:hover{border-color:var(--accent);color:var(--accent)}
 .btn--sm{padding:8px 14px;font-size:11px;letter-spacing:.4px}
 
-/* Navbar */
 .navbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(16,17,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .navbar__inner{max-width:var(--maxw);margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:24px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:18px;letter-spacing:1px;flex-shrink:0}
@@ -43,7 +42,6 @@ img,svg{display:block;max-width:100%}
 .nav__link{padding:10px 14px;font-size:14px;font-weight:500;color:var(--text-muted);border-radius:10px;transition:color .2s ease,background .2s ease}
 .nav__link:hover{color:var(--text);background:rgba(255,255,255,.05)}
 
-/* Header sekcji */
 .shop-header{padding:140px 24px 60px;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
 .shop-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center 30%,rgba(217,119,50,.15),transparent 60%);pointer-events:none}
 .shop-header__inner{position:relative;max-width:700px;margin:0 auto}
@@ -51,13 +49,11 @@ img,svg{display:block;max-width:100%}
 .shop-title{font-family:var(--font-display);font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1;letter-spacing:-1.5px;margin-bottom:16px;background:linear-gradient(180deg,#FFFFFF 0%,#C49A6C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .shop-lead{font-size:16px;color:var(--text-muted);line-height:1.7;max-width:560px;margin:0 auto}
 
-/* Filtry */
 .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:36px 24px 0}
 .filter-btn{padding:10px 18px;background:var(--bg-2);border:1px solid var(--border);color:var(--text-muted);font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:.5px;text-transform:uppercase;border-radius:10px;cursor:pointer;transition:all .2s ease}
 .filter-btn:hover{color:var(--text);border-color:var(--border-strong)}
 .filter-btn.is-active{background:var(--accent);color:#10110F;border-color:var(--accent);box-shadow:0 4px 20px rgba(217,119,50,.3)}
 
-/* Siatka produktów */
 .shop-section{padding:56px 0 100px}
 .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
 .product{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;position:relative}
@@ -68,7 +64,6 @@ img,svg{display:block;max-width:100%}
 .product__visual--rank{background:linear-gradient(135deg,#4a2b0e 0%,#2a1608 100%)}
 .product__visual--kit{background:linear-gradient(135deg,#2d4a1e 0%,#16260c 100%)}
 .product__visual--cosmetic{background:linear-gradient(135deg,#1e3a4a 0%,#10222b 100%)}
-.product__visual--perk{background:linear-gradient(135deg,#3a1e4a 0%,#201028 100%)}
 .product__pattern{position:absolute;inset:0;background-image:linear-gradient(0deg,transparent 24%,rgba(0,0,0,.18) 25%,rgba(0,0,0,.18) 26%,transparent 27%,transparent 74%,rgba(0,0,0,.18) 75%,rgba(0,0,0,.18) 76%,transparent 77%),linear-gradient(90deg,transparent 24%,rgba(0,0,0,.18) 25%,rgba(0,0,0,.18) 26%,transparent 27%,transparent 74%,rgba(0,0,0,.18) 75%,rgba(0,0,0,.18) 76%,transparent 77%);background-size:24px 24px;opacity:.5}
 .product__icon{position:relative;z-index:1;transition:transform .4s ease;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
 .product:hover .product__icon{transform:scale(1.12) rotate(-4deg)}
@@ -80,17 +75,14 @@ img,svg{display:block;max-width:100%}
 .product__price{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--accent);letter-spacing:-.3px}
 .product__price small{font-size:14px;font-weight:600;color:var(--text-muted);margin-left:2px}
 
-/* Info bar */
 .info-bar{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;background:var(--bg-2);border:1px solid var(--border);border-radius:12px;margin-top:44px;color:var(--text-muted);font-size:14px;line-height:1.6}
 .info-bar svg{color:var(--accent);flex-shrink:0;margin-top:2px}
 
-/* Footer */
 .footer{border-top:1px solid var(--border);background:var(--bg-2);padding:40px 0;margin-top:20px}
 .footer__inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--text-dim);align-items:center}
 .footer__inner a{color:var(--text-muted);transition:color .2s ease}
 .footer__inner a:hover{color:var(--accent)}
 
-/* Toast */
 .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;padding:14px 20px;background:var(--bg-3);color:var(--text);border:1px solid rgba(217,119,50,.4);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 30px rgba(217,119,50,.15);font-size:14px;font-weight:500;z-index:9998;animation:toastIn .3s ease both}
 .toast svg{color:var(--accent);flex-shrink:0}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -124,7 +116,7 @@ img,svg{display:block;max-width:100%}
     <div class="nav__right">
       <a href="index.html" class="nav__link nav__link--hide-mobile">Strona główna</a>
       <a href="https://discord.gg/Bggt8DJV8" class="nav__link nav__link--hide-mobile" target="_blank" rel="noopener noreferrer">Discord</a>
-      <a href="index.html#home" class="btn btn--primary btn--sm" data-action="play-now">
+      <a href="index.html#home" class="btn btn--primary btn--sm">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg>
         Zagraj teraz
       </a>
@@ -145,7 +137,6 @@ img,svg{display:block;max-width:100%}
   <button class="filter-btn" data-filter="rank" type="button">Rangi</button>
   <button class="filter-btn" data-filter="kit" type="button">Kity</button>
   <button class="filter-btn" data-filter="cosmetic" type="button">Kosmetyki</button>
-  <button class="filter-btn" data-filter="perk" type="button">Przywileje</button>
 </div>
 
 <section class="shop-section">
@@ -180,24 +171,19 @@ const CONFIG = {
    ============================================================ */
 const PRODUCTS = [
   // RANGI
-  { id:'vip',   cat:'rank',     title:'Ranga VIP',          price:19.99, badge:'Popularne',        desc:'Prefix [VIP], 2 domy, kolorowy czat, priorytet wejścia.' },
-  { id:'svip',  cat:'rank',     title:'Ranga SVIP',         price:39.99, desc:'Wszystko z VIP + 4 domy, komenda /fly w lobby, dostęp do /kit svip.' },
+  { id:'vip',   cat:'rank',     title:'Ranga VIP',          price:19.99, badge:'Popularne',         desc:'Prefix [VIP], 2 domy, kolorowy czat, priorytet wejścia.' },
+  { id:'svip',  cat:'rank',     title:'Ranga SVIP',         price:39.99,                            desc:'Wszystko z VIP + 4 domy, komenda /fly w lobby, dostęp do /kit svip.' },
   { id:'mvip',  cat:'rank',     title:'Ranga MVIP',         price:69.99, badge:'Najlepsza wartość', desc:'Wszystko z SVIP + 8 domów, /heal, /feed, prywatne party.' },
 
   // KITY
-  { id:'kit-start', cat:'kit',  title:'Kita Start',         price:9.99,  desc:'Żelazny ekwipunek, jedzenie i podstawowe narzędzia na start.' },
-  { id:'kit-war',   cat:'kit',  title:'Kita Wojownik',      price:14.99, desc:'Diamentowy miecz, pełna zbroja i mikstury bojowe.' },
-  { id:'kit-mag',   cat:'kit',  title:'Kita Mag',           price:19.99, badge:'Nowość', desc:'Zestaw mikstur, enchanting i magiczny ekwipunek.', badgeClass:'new' },
+  { id:'kit-start', cat:'kit',  title:'Kita Start',         price:9.99,                             desc:'Żelazny ekwipunek, jedzenie i podstawowe narzędzia na start.' },
+  { id:'kit-war',   cat:'kit',  title:'Kita Wojownik',      price:14.99,                            desc:'Diamentowy miecz, pełna zbroja i mikstury bojowe.' },
+  { id:'kit-mag',   cat:'kit',  title:'Kita Mag',           price:19.99, badge:'Nowość', badgeClass:'new', desc:'Zestaw mikstur, enchanting i magiczny ekwipunek.' },
 
   // KOSMETYKI
   { id:'cos-prefix',   cat:'cosmetic', title:'Kolorowy prefix',   price:9.99,  desc:'Własny kolorowy prefix widoczny na czacie.' },
   { id:'cos-particles',cat:'cosmetic', title:'Cząsteczki',         price:14.99, desc:'Wybór jednego zestawu cząsteczek otaczających postać.' },
-  { id:'cos-wings',    cat:'cosmetic', title:'Skrzydła',           price:19.99, desc:'Efektowna animacja skrzydeł widoczna dla innych graczy.' },
-
-  // PRZYWILEJE
-  { id:'perk-home',   cat:'perk', title:'Dodatkowy dom',      price:9.99,  desc:'+1 slot na prywatny dom (/sethome).' },
-  { id:'perk-key',    cat:'perk', title:'Klucz do skrzynki',  price:14.99, desc:'Klucz do skrzynki z kosmetycznymi nagrodami.' },
-  { id:'perk-xp',     cat:'perk', title:'Boost XP (7 dni)',   price:24.99, desc:'+50% doświadczenia dla Twojej postaci przez tydzień.' }
+  { id:'cos-wings',    cat:'cosmetic', title:'Skrzydła',           price:19.99, desc:'Efektowna animacja skrzydeł widoczna dla innych graczy.' }
 ];
 
 /* ============================================================
@@ -206,19 +192,17 @@ const PRODUCTS = [
 const ICONS = {
   rank: '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>',
   kit:  '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>',
-  cosmetic: '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
-  perk: '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+  cosmetic: '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>'
 };
 
 const ICON_COLORS = {
   rank: '#D97732',
   kit: '#6fbf4a',
-  cosmetic: '#4a9dd9',
-  perk: '#b07cd9'
+  cosmetic: '#4a9dd9'
 };
 
 const CAT_LABEL = {
-  rank: 'Rangi', kit: 'Kity', cosmetic: 'Kosmetyki', perk: 'Przywileje'
+  rank: 'Rangi', kit: 'Kity', cosmetic: 'Kosmetyki'
 };
 
 /* ============================================================
@@ -287,20 +271,6 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
     btn.classList.add('is-active');
     renderProducts(btn.dataset.filter);
-  });
-});
-
-/* ============================================================
-   PRZYCISK "ZAGRAJ TERAZ" — kopiuje IP (modal awaryjny)
-   ============================================================ */
-document.querySelectorAll('[data-action="play-now"]').forEach(el => {
-  el.addEventListener('click', (e) => {
-    if (el.tagName === 'A') {
-      // jeśli to link do index.html, pozwól mu zadziałać; ale też spróbujmy skopiować IP
-      return;
-    }
-    e.preventDefault();
-    alert('IP serwera: ' + CONFIG.serverIp);
   });
 });
 
