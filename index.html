@@ -128,7 +128,7 @@ img,svg{display:block;max-width:100%}
   <div class="shop-header__inner">
     <span class="eyebrow">Oficjalny sklep</span>
     <h1 class="shop-title">SKLEP</h1>
-    <p class="shop-lead">Kosmetyczne dodatki, rangi i przywileje, które pomagają nam rozwijać DIRTMC. Wszystkie zakupy wspierają utrzymanie serwera.</p>
+    <p class="shop-lead">Kosmetyczne dodatki, rangi czasowe i przywileje, które pomagają nam rozwijać DIRTMC. Wszystkie zakupy wspierają utrzymanie serwera.</p>
     <div style="margin-top:24px;">
       <a href="https://olixied.github.io/dirtmc-strona/" target="_top" class="btn btn--ghost btn--sm">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
@@ -151,7 +151,7 @@ img,svg{display:block;max-width:100%}
 
     <div class="info-bar">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-      <span>Płatności są obsługiwane przez zewnętrzny system sklepu. Po zakupie przedmiot pojawi się na Twoim koncie w ciągu kilku minut.</span>
+      <span>Płatności są obsługiwane przez zewnętrzny system sklepu. Po zakupie przedmiot pojawi się na Twoim koncie w ciągu kilku minut. Rangi czasowe wygasają automatycznie po wskazanym okresie.</span>
     </div>
   </div>
 </section>
@@ -171,14 +171,19 @@ const CONFIG = {
 };
 
 const PRODUCTS = [
-  // RANGI
-  { id:'vip',   cat:'rank',     title:'Ranga VIP',          price:19.99, badge:'Popularne',         desc:'Prefix [VIP], 2 domy, kolorowy czat, priorytet wejścia.' },
-  { id:'svip',  cat:'rank',     title:'Ranga SVIP',         price:39.99,                            desc:'Wszystko z VIP + 4 domy, komenda /fly w lobby, dostęp do /kit svip.' },
-  { id:'mvip',  cat:'rank',     title:'Ranga MVIP',         price:69.99, badge:'Najlepsza wartość', desc:'Wszystko z SVIP + 8 domów, /heal, /feed, prywatne party.' },
+  // RANGI — 7 DNI
+  { id:'vip-7d',   cat:'rank', title:'Ranga VIP — 7 dni',    price:4.99,  desc:'Prefix [VIP], 2 domy, kolorowy czat, priorytet wejścia — przez 7 dni.' },
+  { id:'svip-7d',  cat:'rank', title:'Ranga SVIP — 7 dni',   price:9.99,  desc:'Wszystko z VIP + 4 domy, /fly w lobby, /kit svip — przez 7 dni.' },
+  { id:'mvip-7d',  cat:'rank', title:'Ranga MVIP — 7 dni',   price:14.99, desc:'Wszystko z SVIP + 8 domów, /heal, /feed, prywatne party — przez 7 dni.' },
+
+  // RANGI — 14 DNI
+  { id:'vip-14d',  cat:'rank', title:'Ranga VIP — 14 dni',   price:8.99,  badge:'Najlepsza wartość', desc:'Prefix [VIP], 2 domy, kolorowy czat, priorytet wejścia — przez 14 dni.' },
+  { id:'svip-14d', cat:'rank', title:'Ranga SVIP — 14 dni',  price:17.99, desc:'Wszystko z VIP + 4 domy, /fly w lobby, /kit svip — przez 14 dni.' },
+  { id:'mvip-14d', cat:'rank', title:'Ranga MVIP — 14 dni',  price:27.99, desc:'Wszystko z SVIP + 8 domów, /heal, /feed, prywatne party — przez 14 dni.' },
 
   // KITY
-  { id:'kit-start', cat:'kit',  title:'Kita Start',         price:9.99,                             desc:'Żelazny ekwipunek, jedzenie i podstawowe narzędzia na start.' },
-  { id:'kit-war',   cat:'kit',  title:'Kita Wojownik',      price:14.99,                            desc:'Diamentowy miecz, pełna zbroja i mikstury bojowe.' },
+  { id:'kit-start', cat:'kit',  title:'Kita Start',         price:9.99,  desc:'Żelazny ekwipunek, jedzenie i podstawowe narzędzia na start.' },
+  { id:'kit-war',   cat:'kit',  title:'Kita Wojownik',      price:14.99, desc:'Diamentowy miecz, pełna zbroja i mikstury bojowe.' },
   { id:'kit-mag',   cat:'kit',  title:'Kita Mag',           price:19.99, badge:'Nowość', badgeClass:'new', desc:'Zestaw mikstur, enchanting i magiczny ekwipunek.' },
 
   // KOSMETYKI
